@@ -2,467 +2,966 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUXE | E-Commerce Store</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE | Premium E-Commerce Store</title>
 
-<!-- React -->
-<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <!-- Salesforce Data Cloud SDK Beacon -->
+  <script src="https://cdn.c360a.salesforce.com/beacon/c360a/525f31e4-fe2e-4c3b-bb52-0e00695495eb/scripts/c360a.min.js"></script>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <!-- React -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;color:#222;background:#fff}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.top{background:#171717;color:white;text-align:center;padding:10px;font-size:12px;letter-spacing:1.5px}
-header{height:75px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #eee;position:sticky;top:0;background:white;z-index:10}
-.logo{font-size:27px;font-weight:800;letter-spacing:4px;cursor:pointer}
-.logo span{color:#bd9253}
-nav{display:flex;gap:25px}
-nav button,.nav-right button{background:none;border:0;font-weight:700;font-size:13px}
-.nav-right{display:flex;gap:20px}
-.hero{min-height:530px;display:flex;align-items:center;padding:60px 9%;color:white;background:linear-gradient(90deg,#000b,#0002),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1800') center/cover}
-.hero-content{max-width:550px}
-.eyebrow{color:#d1a66b;letter-spacing:4px;font-size:12px;font-weight:700}
-.hero h1{font: bold 60px 'Playfair Display',serif;margin:20px 0}
-.hero p{line-height:1.8;color:#eee}
-.btn{background:#bd9253;color:white;border:0;padding:14px 25px;margin-top:25px;font-weight:700;letter-spacing:1px}
-.btn:hover{background:#916b39}
-.section{padding:65px 7%}
-.heading{text-align:center;margin-bottom:35px}
-.heading small{color:#bd9253;letter-spacing:3px;font-weight:700}
-.heading h2{font:36px 'Playfair Display',serif;margin:12px 0}
-.heading p{color:#888;font-size:14px}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.category{height:240px;position:relative;overflow:hidden;cursor:pointer}
-.category img{width:100%;height:100%;object-fit:cover;transition:.4s}
-.category:hover img{transform:scale(1.08)}
-.category strong{position:absolute;bottom:20px;left:20px;color:white;font-size:21px;text-shadow:0 2px 5px black}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.product{cursor:pointer;min-width:0}
-.product-img{height:270px;background:#f5f3ef;position:relative;overflow:hidden}
-.product-img img{width:100%;height:100%;object-fit:cover;transition:.4s}
-.product:hover .product-img img{transform:scale(1.06)}
-.tag{position:absolute;top:12px;left:12px;background:white;padding:7px 10px;font-size:10px;font-weight:800}
-.heart{position:absolute;right:12px;top:12px;border:0;border-radius:50%;background:white;width:34px;height:34px;font-size:20px}
-.product-info{padding:14px 2px}
-.muted{font-size:11px;color:#999;text-transform:uppercase;letter-spacing:1px}
-.product-name{font-weight:700;margin:8px 0;font-size:14px}
-.price{font-weight:800}
-.old{font-size:12px;color:#aaa;text-decoration:line-through;margin-left:8px}
-.rating{font-size:12px;color:#bd9253;margin-top:7px}
-.add{background:#171717;color:white;border:0;width:100%;padding:12px;margin-top:12px;font-size:11px;font-weight:700}
-.add:hover{background:#bd9253}
-.page-title{padding:55px 7%;text-align:center;background:#f7f5f1}
-.page-title h1{font:42px 'Playfair Display',serif}
-.page-title p{color:#888;margin-top:10px}
-.shop{display:grid;grid-template-columns:210px 1fr;gap:30px;padding:50px 7%}
-.filters h3{margin-bottom:20px}
-.filters h4{font-size:13px;margin:20px 0 10px}
-.filters label{display:block;margin:12px 0;color:#777;font-size:13px}
-.filters input{margin-right:8px}
-.toolbar{display:flex;gap:12px;justify-content:space-between;margin-bottom:20px}
-.toolbar input,.toolbar select{padding:12px;border:1px solid #ddd;background:white}
-.toolbar input{flex:1;min-width:0}
-.detail{display:grid;grid-template-columns:1fr 1fr;gap:55px;padding:60px 9%}
-.detail-photo{height:550px;background:#f5f3ef}
-.detail-photo img{width:100%;height:100%;object-fit:cover}
-.detail h1{font:40px 'Playfair Display',serif;margin:15px 0}
-.detail .price{font-size:25px;margin:20px 0}
-.description{color:#777;line-height:1.8;font-size:14px}
-.detail ul{padding-left:20px;color:#777;line-height:2;margin:20px 0}
-.quantity{display:flex;align-items:center;gap:18px;margin:20px 0}
-.quantity button{width:34px;height:34px;background:white;border:1px solid #ddd}
-.cart-panel{position:fixed;right:0;top:0;width:min(420px,100%);height:100vh;background:white;z-index:30;padding:25px;box-shadow:0 0 0 100vw #0007;overflow:auto}
-.cart-head{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:18px}
-.cart-head button{border:0;background:none;font-size:25px}
-.cart-item{display:flex;gap:15px;padding:18px 0;border-bottom:1px solid #eee}
-.cart-item img{width:85px;height:95px;object-fit:cover}
-.cart-item p{margin:8px 0;font-size:13px}
-.cart-total{display:flex;justify-content:space-between;font-weight:800;margin:25px 0}
-.promo{margin:0 7% 60px;padding:65px;color:white;background:linear-gradient(90deg,#000b,#0002),url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1400') center/cover}
-.promo h2{font:40px 'Playfair Display',serif;margin:12px 0}
-.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;background:#f7f5f1;padding:35px 7%;text-align:center}
-.benefits strong{display:block;font-size:13px;margin:10px}
-.benefits p{font-size:12px;color:#888}
-footer{background:#171717;color:white;padding:50px 7%}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:25px}
-footer p,footer a{font-size:13px;color:#aaa;line-height:2}
-footer a{display:block}
-.copyright{border-top:1px solid #444;margin-top:30px;padding-top:20px;color:#888;font-size:12px}
-@media(max-width:850px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .categories{grid-template-columns:repeat(2,1fr)}
- .detail{gap:25px}
- .footer-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:600px){
- header{padding:0 4%;height:65px}
- nav{gap:8px}nav button{font-size:10px}
- .hero{min-height:430px;padding:35px 7%}
- .hero h1{font-size:42px}
- .section{padding:45px 5%}
- .grid{gap:12px}
- .product-img{height:190px}
- .shop{grid-template-columns:1fr;padding:30px 5%}
- .filters{display:none}
- .detail{grid-template-columns:1fr;padding:35px 5%}
- .detail-photo{height:380px}
- .detail h1{font-size:32px}
- .benefits{grid-template-columns:repeat(2,1fr)}
- .promo{margin:0 5% 40px;padding:35px 7%}
- .footer-grid{grid-template-columns:1fr 1fr}
-}
-</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #222;
+      background: #fff;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .announcement {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 11px;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    header {
+      height: 75px;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: white;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 31px;
+      letter-spacing: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav button {
+      border: 0;
+      background: none;
+      font-size: 13px;
+      color: #333;
+    }
+
+    nav button:hover {
+      color: #a77b45;
+    }
+
+    .cart {
+      background: #111;
+      color: white;
+      border: 0;
+      padding: 11px 17px;
+      border-radius: 3px;
+    }
+
+    .hero {
+      min-height: 540px;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.68), rgba(0,0,0,.05)),
+        url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1800')
+        center/cover;
+      display: flex;
+      align-items: center;
+      padding: 8%;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 520px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      line-height: 1.8;
+      margin-bottom: 28px;
+      color: #eee;
+    }
+
+    .primary-btn {
+      border: 1px solid #fff;
+      background: white;
+      color: #111;
+      padding: 15px 27px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 12px;
+    }
+
+    .primary-btn:hover {
+      background: #a77b45;
+      color: white;
+      border-color: #a77b45;
+    }
+
+    .section {
+      padding: 65px 6%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: #777;
+      font-size: 14px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .category-card {
+      min-height: 300px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: #eee;
+    }
+
+    .category-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+
+    .category-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .category-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      text-shadow: 0 2px 8px #333;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .product-card {
+      cursor: pointer;
+    }
+
+    .product-image {
+      position: relative;
+      background: #f5f5f5;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      display: block;
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.04);
+    }
+
+    .product-info {
+      padding: 15px 2px;
+    }
+
+    .product-info h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .old-price {
+      color: #999;
+      text-decoration: line-through;
+      font-size: 12px;
+      margin-left: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eee5d9;
+      color: #805d34;
+      padding: 5px 8px;
+      font-size: 10px;
+      margin-bottom: 10px;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .filters input,
+    .filters select {
+      border: 1px solid #ddd;
+      padding: 12px;
+      background: white;
+      min-width: 180px;
+    }
+
+    .pdp {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      padding: 60px 8%;
+    }
+
+    .pdp img {
+      width: 100%;
+      max-height: 600px;
+      object-fit: cover;
+      background: #f5f5f5;
+    }
+
+    .pdp-info {
+      padding-top: 35px;
+    }
+
+    .pdp-info h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 43px;
+      margin: 15px 0;
+    }
+
+    .pdp-info p {
+      color: #666;
+      line-height: 1.8;
+      margin: 20px 0;
+    }
+
+    .pdp-price {
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .add-btn {
+      background: #111;
+      color: white;
+      border: 0;
+      padding: 16px 30px;
+      margin-top: 20px;
+      width: 100%;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .add-btn:hover {
+      background: #a77b45;
+    }
+
+    .features {
+      margin-top: 30px;
+      line-height: 2.2;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .landing {
+      background: #f6f2ed;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .landing h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      margin: 15px 0;
+    }
+
+    .landing p {
+      color: #666;
+      margin: 15px auto 25px;
+      max-width: 550px;
+      line-height: 1.8;
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      padding: 50px 6%;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    footer h3 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 15px;
+    }
+
+    footer p {
+      color: #bbb;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 50px;
+      color: #777;
+      grid-column: 1/-1;
+    }
+
+    @media(max-width: 850px) {
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .category-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      .pdp {
+        gap: 25px;
+        padding: 35px 5%;
+      }
+    }
+
+    @media(max-width: 600px) {
+      header {
+        padding: 0 4%;
+      }
+
+      .logo {
+        font-size: 23px;
+      }
+
+      nav {
+        gap: 8px;
+      }
+
+      nav button {
+        font-size: 11px;
+      }
+
+      .cart {
+        padding: 8px;
+      }
+
+      .hero {
+        min-height: 440px;
+      }
+
+      .products {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .product-image img {
+        height: 210px;
+      }
+
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pdp {
+        grid-template-columns: 1fr;
+      }
+
+      .pdp-info {
+        padding-top: 0;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .landing h1 {
+        font-size: 38px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<div id="root"></div>
+  <div class="announcement">
+    COMPLIMENTARY SHIPPING ON ORDERS ABOVE ₹5,000
+  </div>
 
-<script type="text/babel">
-const {useState,useEffect} = React;
+  <header>
+    <div class="logo" onclick="goHome()">LUXE</div>
 
-const PRODUCTS = [
- {id:101,name:"Premium Leather Handbag",category:"Accessories",price:4599,old:5999,rating:4.8,tag:"BESTSELLER",image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=900",description:"An elegant handbag designed for modern everyday style. A beautiful combination of timeless design and practical storage.",features:["Premium leather-look finish","Spacious interior","Adjustable shoulder strap"]},
- {id:102,name:"Urban White Sneakers",category:"Footwear",price:3299,old:4299,rating:4.7,tag:"NEW",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900",description:"Comfortable sneakers for your everyday adventures, designed with a clean and contemporary look.",features:["Comfortable sole","Lightweight construction","Everyday styling"]},
- {id:103,name:"Classic Luxury Watch",category:"Accessories",price:6999,old:8999,rating:4.9,tag:"POPULAR",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900",description:"A refined wristwatch that brings timeless elegance to your everyday collection.",features:["Premium finish","Minimal dial","Adjustable strap"]},
- {id:104,name:"Studio Wireless Headphones",category:"Electronics",price:5499,old:7499,rating:4.6,tag:"SALE",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900",description:"A stylish pair of headphones for your everyday listening experience.",features:["Comfort-fit cushions","Modern design","Foldable construction"]},
- {id:105,name:"Everyday Sunglasses",category:"Accessories",price:1999,old:2799,rating:4.5,tag:"TRENDING",image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=900",description:"Complete your look with modern sunglasses designed for effortless style.",features:["Lightweight frame","Classic shape","Versatile styling"]},
- {id:106,name:"Signature Perfume",category:"Beauty",price:2899,old:3599,rating:4.8,tag:"POPULAR",image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=900",description:"A sophisticated fragrance in a beautifully designed bottle.",features:["Elegant presentation","Everyday fragrance","Gift-ready design"]},
- {id:107,name:"Travel Backpack",category:"Lifestyle",price:3799,old:4999,rating:4.6,tag:"NEW",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900",description:"A versatile backpack for work, travel and everyday adventures.",features:["Multiple compartments","Comfortable straps","Modern design"]},
- {id:108,name:"Active Running Shoes",category:"Footwear",price:4199,old:5299,rating:4.7,tag:"BESTSELLER",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900",description:"Sport-inspired shoes designed for active days and everyday comfort.",features:["Flexible sole","Lightweight design","Comfortable fit"]}
-];
+    <nav>
+      <button onclick="goHome()">Home</button>
+      <button onclick="showLanding()">Discover</button>
+      <button onclick="showProducts()">Shop</button>
+      <button class="cart" onclick="showCart()">
+        Bag (<span id="cartCount">0</span>)
+      </button>
+    </nav>
+  </header>
 
-function App(){
- const [page,setPage]=useState("home");
- const [selected,setSelected]=useState(PRODUCTS[0]);
- const [cart,setCart]=useState([]);
- const [wishlist,setWishlist]=useState([]);
- const [category,setCategory]=useState("All");
- const [search,setSearch]=useState("");
- const [sort,setSort]=useState("featured");
- const [qty,setQty]=useState(1);
- const [cartOpen,setCartOpen]=useState(false);
+  <main id="app"></main>
 
- // CENTRAL EVENT TRACKING FUNCTION
- function trackEvent(eventName,eventData={}){
-   const event={
-     event_name:eventName,
-     ...eventData,
-     event_time:new Date().toISOString(),
-     page:page
-   };
-   console.log("CUSTOMER BEHAVIOUR EVENT:",event);
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3>LUXE</h3>
+        <p>Discover timeless style, quality and modern luxury.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <p>Home</p>
+        <p>Collections</p>
+        <p>New Arrivals</p>
+      </div>
+      <div>
+        <h3>Customer Care</h3>
+        <p>Contact Us</p>
+        <p>Shipping Information</p>
+        <p>Returns & Exchanges</p>
+      </div>
+    </div>
+  </footer>
 
-   // Dispatch a custom browser event for other listeners
-   window.dispatchEvent(new CustomEvent("luxe:tracking",{detail:event}));
- }
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "Classic Leather Handbag",
+        category: "Accessories",
+        price: 5999,
+        oldPrice: 7999,
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800",
+        description: "An elegant everyday handbag with a timeless silhouette and premium finish."
+      },
+      {
+        id: 2,
+        name: "Premium White Sneakers",
+        category: "Footwear",
+        price: 4499,
+        oldPrice: 5999,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800",
+        description: "Comfortable modern sneakers designed for everyday style."
+      },
+      {
+        id: 3,
+        name: "Luxury Classic Watch",
+        category: "Watches",
+        price: 8999,
+        oldPrice: 10999,
+        image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=800",
+        description: "A sophisticated watch for a refined and polished look."
+      },
+      {
+        id: 4,
+        name: "Wireless Headphones",
+        category: "Electronics",
+        price: 6999,
+        oldPrice: 8999,
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800",
+        description: "Enjoy immersive sound and comfortable listening."
+      },
+      {
+        id: 5,
+        name: "Designer Sunglasses",
+        category: "Accessories",
+        price: 2999,
+        oldPrice: 3999,
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800",
+        description: "A versatile statement accessory for sunny days."
+      },
+      {
+        id: 6,
+        name: "Signature Perfume",
+        category: "Beauty",
+        price: 3499,
+        oldPrice: 4499,
+        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=800",
+        description: "A distinctive fragrance for everyday elegance."
+      },
+      {
+        id: 7,
+        name: "Urban Travel Backpack",
+        category: "Accessories",
+        price: 3999,
+        oldPrice: 4999,
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800",
+        description: "A practical and stylish backpack for daily adventures."
+      },
+      {
+        id: 8,
+        name: "Performance Running Shoes",
+        category: "Footwear",
+        price: 5499,
+        oldPrice: 6999,
+        image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=800",
+        description: "Lightweight shoes made for comfort and movement."
+      }
+    ];
 
- // LISTENER 1: Listen for custom tracking events
- useEffect(()=>{
-   function receiveTracking(event){
-     console.log("TRACKING LISTENER RECEIVED:",event.detail);
-   }
-   window.addEventListener("luxe:tracking",receiveTracking);
-   return ()=>window.removeEventListener("luxe:tracking",receiveTracking);
- },[]);
+    let cart = [];
+    let selectedProduct = null;
+    let currentPage = "home";
+    let searchText = "";
+    let selectedCategory = "All";
 
- // LISTENER 2: Capture clicks on elements marked with data-track
- useEffect(()=>{
-   function clickListener(event){
-     const target=event.target.closest("[data-track]");
-     if(target){
-       console.log("CLICK LISTENER:",{
-         action:target.dataset.track,
-         element:target.dataset.name || target.textContent.trim()
-       });
-     }
-   }
-   document.addEventListener("click",clickListener);
-   return ()=>document.removeEventListener("click",clickListener);
- },[]);
+    /*
+      DEMO EVENT TRACKING
 
- // LISTENER 3: Track when the visitor changes tabs or returns
- useEffect(()=>{
-   function visibilityListener(){
-     trackEvent(document.hidden?"page_hidden":"page_visible");
-   }
-   document.addEventListener("visibilitychange",visibilityListener);
-   return ()=>document.removeEventListener("visibilitychange",visibilityListener);
- },[]);
+      This logs events in the browser console and dispatches
+      a custom browser event. It does NOT by itself send events
+      to Salesforce Data Cloud.
+    */
 
- function navigate(nextPage){
-   setPage(nextPage);
-   window.scrollTo({top:0,behavior:"smooth"});
-   trackEvent("page_view",{page_name:nextPage});
- }
+    function trackEvent(eventName, eventData = {}) {
+      const event = {
+        eventName,
+        eventData,
+        page: currentPage,
+        url: window.location.href,
+        timestamp: new Date().toISOString()
+      };
 
- function openProduct(product){
-   setSelected(product);
-   setQty(1);
-   setPage("pdp");
-   window.scrollTo({top:0,behavior:"smooth"});
-   trackEvent("product_view",{
-     product_id:product.id,
-     product_name:product.name,
-     product_category:product.category,
-     product_price:product.price
-   });
- }
+      console.log("LUXE CUSTOMER BEHAVIOUR EVENT:", event);
 
- function addToCart(product,quantity=1){
-   setCart(old=>{
-     const existing=old.find(x=>x.id===product.id);
-     return existing
-       ?old.map(x=>x.id===product.id?{...x,qty:x.qty+quantity}:x)
-       :[...old,{...product,qty:quantity}];
-   });
-   trackEvent("add_to_cart",{
-     product_id:product.id,
-     product_name:product.name,
-     price:product.price,
-     quantity:quantity
-   });
- }
+      document.dispatchEvent(
+        new CustomEvent("luxe:tracking", { detail: event })
+      );
+    }
 
- function toggleWishlist(product){
-   setWishlist(old=>old.includes(product.id)
-     ?old.filter(id=>id!==product.id)
-     :[...old,product.id]);
-   trackEvent("wishlist_click",{product_id:product.id,product_name:product.name});
- }
+    document.addEventListener("luxe:tracking", function(event) {
+      console.log("LUXE EVENT LISTENER:", event.detail);
+    });
 
- function handleSearch(value){
-   setSearch(value);
-   trackEvent("search",{search_term:value});
- }
+    document.addEventListener("click", function(event) {
+      const target = event.target.closest("[data-track]");
 
- function selectCategory(value){
-   setCategory(value);
-   trackEvent("category_select",{category:value});
- }
+      if (target) {
+        trackEvent("element_click", {
+          element: target.dataset.track
+        });
+      }
+    });
 
- const categories=["All","Accessories","Footwear","Electronics","Beauty","Lifestyle"];
- let filtered=PRODUCTS.filter(p=>
-   (category==="All"||p.category===category)&&
-   p.name.toLowerCase().includes(search.toLowerCase())
- );
- if(sort==="low")filtered=[...filtered].sort((a,b)=>a.price-b.price);
- if(sort==="high")filtered=[...filtered].sort((a,b)=>b.price-a.price);
- if(sort==="rating")filtered=[...filtered].sort((a,b)=>b.rating-a.rating);
+    document.addEventListener("visibilitychange", function() {
+      if (document.visibilityState === "hidden") {
+        trackEvent("page_hidden");
+      }
+    });
 
- const cartCount=cart.reduce((s,p)=>s+p.qty,0);
- const total=cart.reduce((s,p)=>s+p.qty*p.price,0);
+    function navigate(page) {
+      currentPage = page;
 
- function ProductCard({p}){
-   return <article className="product">
-     <div className="product-img" onClick={()=>openProduct(p)} data-track="product_image_click" data-name={p.name}>
-       <img src={p.image} alt={p.name}/>
-       <span className="tag">{p.tag}</span>
-       <button className="heart" aria-label="Add to wishlist" onClick={e=>{e.stopPropagation();toggleWishlist(p)}}>{wishlist.includes(p.id)?"♥":"♡"}</button>
-     </div>
-     <div className="product-info">
-       <div className="muted">{p.category}</div>
-       <div className="product-name" onClick={()=>openProduct(p)}>{p.name}</div>
-       <div className="price">₹{p.price.toLocaleString("en-IN")}<span className="old">₹{p.old.toLocaleString("en-IN")}</span></div>
-       <div className="rating">★★★★★ &nbsp; {p.rating}</div>
-       <button className="add" data-track="add_to_cart_button" data-name={p.name} onClick={()=>addToCart(p)}>ADD TO CART +</button>
-     </div>
-   </article>
- }
+      trackEvent("page_view", {
+        pageName: page
+      });
 
- function Header(){
-   return <>
-     <div className="top">FREE SHIPPING ON ORDERS ABOVE ₹2,999 | DISCOVER THE NEW COLLECTION</div>
-     <header>
-       <div className="logo" onClick={()=>navigate("home")}>LUXE<span>.</span></div>
-       <nav>
-         <button onClick={()=>navigate("home")}>HOME</button>
-         <button onClick={()=>navigate("landing")}>COLLECTION</button>
-         <button onClick={()=>navigate("plp")}>SHOP / PLP</button>
-       </nav>
-       <div className="nav-right">
-         <button onClick={()=>navigate("plp")}>⌕</button>
-         <button onClick={()=>setCartOpen(true)}>BAG ({cartCount})</button>
-       </div>
-     </header>
-   </>
- }
+      window.scrollTo(0, 0);
+    }
 
- function Home(){
-   const categoryImages=[
-     ["Accessories","photo-1490481651871-ab68de25d43d"],
-     ["Footwear","photo-1542291026-7eec264c27ff"],
-     ["Electronics","photo-1505740420928-5e560c06d30e"],
-     ["Beauty","photo-1541643600914-78b084683601"]
-   ];
-   return <>
-     <section className="hero">
-       <div className="hero-content">
-         <div className="eyebrow">THE NEW SEASON COLLECTION</div>
-         <h1>Style that speaks. Quality that lasts.</h1>
-         <p>Explore premium essentials, modern accessories and everyday favourites. Find your own signature style with LUXE.</p>
-         <button className="btn" onClick={()=>navigate("plp")}>SHOP THE COLLECTION →</button>
-       </div>
-     </section>
-     <section className="section">
-       <div className="heading"><small>EXPLORE OUR WORLD</small><h2>Shop by Category</h2><p>Find something special in every collection.</p></div>
-       <div className="categories">
-         {categoryImages.map(([name,img])=><div className="category" key={name} onClick={()=>{selectCategory(name);navigate("plp")}}>
-           <img src={`https://images.unsplash.com/${img}?w=700`} alt={name}/>
-           <strong>{name} →</strong>
-         </div>)}
-       </div>
-     </section>
-     <section className="section" style={{background:"#faf9f6"}}>
-       <div className="heading"><small>OUR FAVOURITES</small><h2>Featured Products</h2><p>Discover pieces selected for you.</p></div>
-       <div className="grid">{PRODUCTS.slice(0,4).map(p=><ProductCard key={p.id} p={p}/>)}</div>
-       <center><button className="btn" onClick={()=>navigate("plp")}>VIEW ALL PRODUCTS</button></center>
-     </section>
-     <section className="promo">
-       <div className="eyebrow">THE LUXE EDIT</div>
-       <h2>Make Every Day Special.</h2>
-       <p>New arrivals. Timeless style. Your next favourite find.</p>
-       <button className="btn" onClick={()=>navigate("landing")}>DISCOVER MORE →</button>
-     </section>
-     <Benefits/>
-   </>
- }
+    function goHome() {
+      navigate("home");
+      renderHome();
+    }
 
- function Landing(){
-   return <>
-     <section className="hero">
-       <div className="hero-content">
-         <div className="eyebrow">CURATED FOR YOU</div>
-         <h1>Discover Your Signature Style.</h1>
-         <p>Explore the LUXE collection, featuring everyday essentials and modern favourites.</p>
-         <button className="btn" onClick={()=>navigate("plp")}>EXPLORE PRODUCTS →</button>
-       </div>
-     </section>
-     <section className="section">
-       <div className="heading"><small>HANDPICKED FOR YOU</small><h2>The Collection</h2><p>Our most loved products in one place.</p></div>
-       <div className="grid">{PRODUCTS.map(p=><ProductCard key={p.id} p={p}/>)}</div>
-     </section>
-   </>
- }
+    function showLanding() {
+      navigate("landing");
+      renderLanding();
+    }
 
- function PLP(){
-   return <>
-     <div className="page-title"><h1>Product Collection</h1><p>Explore all products and find your favourites.</p></div>
-     <div className="shop">
-       <aside className="filters">
-         <h3>FILTER PRODUCTS</h3>
-         <h4>CATEGORIES</h4>
-         {categories.map(c=><label key={c}><input type="radio" name="category" checked={category===c} onChange={()=>selectCategory(c)}/>{c}</label>)}
-       </aside>
-       <main>
-         <div className="toolbar">
-           <input value={search} onChange={e=>handleSearch(e.target.value)} placeholder="Search products..."/>
-           <select value={sort} onChange={e=>{setSort(e.target.value);trackEvent("sort_products",{sort_by:e.target.value})}}>
-             <option value="featured">Featured</option>
-             <option value="low">Price: Low to High</option>
-             <option value="high">Price: High to Low</option>
-             <option value="rating">Top Rated</option>
-           </select>
-         </div>
-         <p style={{color:"#888",fontSize:13,marginBottom:20}}>{filtered.length} products found</p>
-         <div className="grid">
-           {filtered.map(p=><ProductCard key={p.id} p={p}/>)}
-         </div>
-         {filtered.length===0&&<p>No matching products found.</p>}
-       </main>
-     </div>
-   </>
- }
+    function showProducts() {
+      navigate("plp");
+      renderProducts();
+    }
 
- function PDP(){
-   return <>
-     <div className="detail">
-       <div className="detail-photo"><img src={selected.image} alt={selected.name}/></div>
-       <div>
-         <div className="eyebrow">{selected.category} / LUXE COLLECTION</div>
-         <h1>{selected.name}</h1>
-         <div className="rating">★★★★★ &nbsp; {selected.rating} / 5</div>
-         <div className="price">₹{selected.price.toLocaleString("en-IN")} <span className="old">₹{selected.old.toLocaleString("en-IN")}</span></div>
-         <p className="description">{selected.description}</p>
-         <h4 style={{marginTop:25}}>PRODUCT FEATURES</h4>
-         <ul>{selected.features.map(f=><li key={f}>{f}</li>)}</ul>
-         <div className="quantity">
-           <b>QUANTITY</b>
-           <button onClick={()=>setQty(Math.max(1,qty-1))}>−</button>
-           {qty}
-           <button onClick={()=>setQty(qty+1)}>+</button>
-         </div>
-         <button className="btn" style={{width:"100%"}} onClick={()=>{addToCart(selected,qty);setCartOpen(true)}}>ADD TO BAG — ₹{(selected.price*qty).toLocaleString("en-IN")}</button>
-         <button className="add" onClick={()=>toggleWishlist(selected)}>{wishlist.includes(selected.id)?"♥ SAVED TO WISHLIST":"♡ ADD TO WISHLIST"}</button>
-         <p className="description" style={{marginTop:25}}>✓ Secure shopping<br/>✓ Easy returns<br/>✓ Customer support</p>
-       </div>
-     </div>
-     <section className="section" style={{background:"#faf9f6"}}>
-       <div className="heading"><small>MORE TO EXPLORE</small><h2>You May Also Like</h2></div>
-       <div className="grid">{PRODUCTS.filter(p=>p.id!==selected.id).slice(0,4).map(p=><ProductCard key={p.id} p={p}/>)}</div>
-     </section>
-   </>
- }
+    function openProduct(product) {
+      selectedProduct = product;
 
- function Benefits(){
-   return <section className="benefits">
-     <div><strong>✦ PREMIUM QUALITY</strong><p>Thoughtfully selected products</p></div>
-     <div><strong>♧ SECURE SHOPPING</strong><p>A safe demo shopping experience</p></div>
-     <div><strong>↗ FAST DELIVERY</strong><p>Reliable delivery experience</p></div>
-     <div><strong>♡ CUSTOMER CARE</strong><p>Here to help you</p></div>
-   </section>
- }
+      navigate("pdp");
 
- function Cart(){
-   return <div className="cart-panel">
-     <div className="cart-head"><h2>Shopping Bag ({cartCount})</h2><button onClick={()=>setCartOpen(false)}>×</button></div>
-     {cart.length===0?<p style={{padding:40,color:"#888"}}>Your shopping bag is empty.</p>:
-       <>
-         {cart.map(p=><div className="cart-item" key={p.id}>
-           <img src={p.image} alt={p.name}/>
-           <div style={{flex:1}}><b>{p.name}</b><p>₹{p.price.toLocaleString("en-IN")}</p>
-             <button onClick={()=>setCart(old=>old.map(x=>x.id===p.id?{...x,qty:Math.max(1,x.qty-1)}:x))}>−</button>
-             {" "}{p.qty}{" "}
-             <button onClick={()=>setCart(old=>old.map(x=>x.id===p.id?{...x,qty:x.qty+1}:x))}>+</button>
-             <button style={{marginLeft:10,border:0,background:"white",color:"red"}} onClick={()=>setCart(old=>old.filter(x=>x.id!==p.id))}>Remove</button>
-           </div>
-         </div>)}
-         <div className="cart-total"><span>Subtotal</span><span>₹{total.toLocaleString("en-IN")}</span></div>
-         <button className="btn" style={{width:"100%"}} onClick={()=>alert("Demo checkout only. No real payment is processed.")}>CHECKOUT</button>
-       </>
-     }
-   </div>
- }
+      trackEvent("product_view", {
+        productId: product.id,
+        productName: product.name,
+        category: product.category,
+        price: product.price
+      });
 
- function Footer(){
-   return <footer>
-     <div className="footer-grid">
-       <div><div className="logo">LUXE<span>.</span></div><p>Premium everyday essentials and modern lifestyle products.</p></div>
-       <div><h3>EXPLORE</h3><a href="#" onClick={()=>navigate("home")}>Home</a><a href="#" onClick={()=>navigate("landing")}>Collection</a><a href="#" onClick={()=>navigate("plp")}>Shop All</a></div>
-       <div><h3>SUPPORT</h3><a href="#">Contact</a><a href="#">Shipping</a><a href="#">Returns</a></div>
-       <div><h3>FOLLOW</h3><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Pinterest</a></div>
-     </div>
-     <div className="copyright">© 2026 LUXE E-COMMERCE DEMO</div>
-   </footer>
- }
+      renderProductDetail(product);
+    }
 
- return <>
-   <Header/>
-   {page==="home"&&<Home/>}
-   {page==="landing"&&<Landing/>}
-   {page==="plp"&&<PLP/>}
-   {page==="pdp"&&<PDP/>}
-   <Footer/>
-   {cartOpen&&<Cart/>}
- </>
-}
+    function addToCart(product) {
+      cart.push(product);
 
-ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
-</script>
+      document.getElementById("cartCount").textContent = cart.length;
+
+      trackEvent("add_to_cart", {
+        productId: product.id,
+        productName: product.name,
+        price: product.price,
+        quantity: 1,
+        cartCount: cart.length
+      });
+
+      alert(product.name + " added to your bag!");
+    }
+
+    function productCard(product) {
+      return `
+        <div class="product-card">
+          <div class="product-image"
+               onclick="openProduct(products.find(p => p.id === ${product.id}))"
+               data-track="product_image">
+            <img src="${product.image}" alt="${product.name}">
+          </div>
+
+          <div class="product-info">
+            <span class="tag">${product.category}</span>
+            <h3 onclick="openProduct(products.find(p => p.id === ${product.id}))">
+              ${product.name}
+            </h3>
+            <span class="price">₹${product.price.toLocaleString("en-IN")}</span>
+            <span class="old-price">₹${product.oldPrice.toLocaleString("en-IN")}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      document.getElementById("app").innerHTML = `
+        <section class="hero">
+          <div class="hero-content">
+            <div class="eyebrow">The new collection</div>
+            <h1>Style That Speaks For You</h1>
+            <p>
+              Discover a collection of thoughtfully selected
+              essentials made for modern living.
+            </p>
+            <button class="primary-btn"
+                    onclick="showProducts()"
+                    data-track="shop_collection">
+              Shop Collection
+            </button>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <h2>Explore Collections</h2>
+            <p>Find something that reflects your style.</p>
+          </div>
+
+          <div class="category-grid">
+            <div class="category-card" onclick="filterCategory('Accessories')">
+              <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800">
+              <div class="category-label">Accessories</div>
+            </div>
+
+            <div class="category-card" onclick="filterCategory('Footwear')">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800">
+              <div class="category-label">Footwear</div>
+            </div>
+
+            <div class="category-card" onclick="filterCategory('Watches')">
+              <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=800">
+              <div class="category-label">Watches</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <h2>Featured Products</h2>
+            <p>Our most-loved picks for you.</p>
+          </div>
+
+          <div class="products">
+            ${products.slice(0, 4).map(productCard).join("")}
+          </div>
+
+          <div style="text-align:center;margin-top:35px">
+            <button class="primary-btn"
+                    onclick="showProducts()"
+                    data-track="view_all_products">
+              View All Products
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLanding() {
+      document.getElementById("app").innerHTML = `
+        <section class="landing">
+          <div class="eyebrow">Welcome to LUXE</div>
+          <h1>Discover Your Signature Style</h1>
+          <p>
+            Explore curated collections, timeless essentials
+            and contemporary designs. Find the perfect pieces
+            for every moment.
+          </p>
+          <button class="primary-btn"
+                  onclick="showProducts()"
+                  data-track="landing_shop_now">
+            Explore Products
+          </button>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <h2>Made for Your Everyday</h2>
+            <p>Discover quality, comfort and style.</p>
+          </div>
+
+          <div class="products">
+            ${products.slice(0, 4).map(productCard).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function filterCategory(category) {
+      selectedCategory = category;
+      showProducts();
+    }
+
+    function renderProducts() {
+      const filtered = products.filter(product => {
+        const matchesSearch =
+          product.name.toLowerCase().includes(searchText.toLowerCase());
+
+        const matchesCategory =
+          selectedCategory === "All" ||
+          product.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+      });
+
+      document.getElementById("app").innerHTML = `
+        <section class="section">
+          <div class="section-heading">
+            <h2>Our Collection</h2>
+            <p>Explore all LUXE products.</p>
+          </div>
+
+          <div class="filters">
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search products..."
+              value="${searchText}"
+              oninput="updateSearch(this.value)"
+            >
+
+            <select onchange="updateCategory(this.value)">
+              <option value="All" ${selectedCategory === "All" ? "selected" : ""}>All Categories</option>
+              <option value="Accessories" ${selectedCategory === "Accessories" ? "selected" : ""}>Accessories</option>
+              <option value="Footwear" ${selectedCategory === "Footwear" ? "selected" : ""}>Footwear</option>
+              <option value="Watches" ${selectedCategory === "Watches" ? "selected" : ""}>Watches</option>
+              <option value="Electronics" ${selectedCategory === "Electronics" ? "selected" : ""}>Electronics</option>
+              <option value="Beauty" ${selectedCategory === "Beauty" ? "selected" : ""}>Beauty</option>
+            </select>
+          </div>
+
+          <div class="products">
+            ${
+              filtered.length
+                ? filtered.map(productCard).join("")
+                : '<div class="empty">No matching products found.</div>'
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    function updateSearch(value) {
+      searchText = value;
+      renderProducts();
+
+      const input = document.getElementById("searchInput");
+      input.focus();
+      input.setSelectionRange(value.length, value.length);
+    }
+
+    function updateCategory(value) {
+      selectedCategory = value;
+
+      trackEvent("category_filter", {
+        category: value
+      });
+
+      renderProducts();
+    }
+
+    function renderProductDetail(product) {
+      document.getElementById("app").innerHTML = `
+        <section class="pdp">
+          <div>
+            <img src="${product.image}" alt="${product.name}">
+          </div>
+
+          <div class="pdp-info">
+            <span class="tag">${product.category}</span>
+
+            <h1>${product.name}</h1>
+
+            <div class="pdp-price">
+              ₹${product.price.toLocaleString("en-IN")}
+            </div>
+
+            <p>${product.description}</p>
+
+            <button class="add-btn"
+                    onclick="addToCart(selectedProduct)"
+                    data-track="add_to_cart_button">
+              Add To Bag
+            </button>
+
+            <div class="features">
+              <div>✓ Premium quality</div>
+              <div>✓ Secure checkout</div>
+              <div>✓ Easy returns</div>
+              <div>✓ Customer support</div>
+            </div>
+
+            <button class="primary-btn"
+                    style="margin-top:30px"
+                    onclick="showProducts()">
+              Continue Shopping
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function showCart() {
+      navigate("cart");
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+      document.getElementById("app").innerHTML = `
+        <section class="section">
+          <div class="section-heading">
+            <h2>Your Shopping Bag</h2>
+            <p>Review your selected products.</p>
+          </div>
+
+          ${
+            cart.length
+              ? `
+                <div class="products">
+                  ${cart.map(productCard).join("")}
+                </div>
+
+                <h2 style="margin-top:30px;text-align:right">
+                  Total: ₹${total.toLocaleString("en-IN")}
+                </h2>
+
+                <div style="text-align:right;margin-top:20px">
+                  <button class="primary-btn"
+                          onclick="checkout()">
+                    Proceed to Checkout
+                  </button>
+                </div>
+              `
+              : '<div class="empty">Your shopping bag is empty.</div>'
+          }
+
+          <div style="text-align:center;margin-top:30px">
+            <button class="primary-btn" onclick="showProducts()">
+              Continue Shopping
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function checkout() {
+      trackEvent("checkout_started", {
+        itemCount: cart.length,
+        total: cart.reduce((sum, item) => sum + item.price, 0)
+      });
+
+      alert("Demo checkout started. No real payment will be collected.");
+    }
+
+    // Start the website
+    goHome();
+  </script>
 </body>
 </html>
