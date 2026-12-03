@@ -1,0 +1,37 @@
+
+{
+  "fields": [
+    {
+      "developerName": "Customer_Name",
+      "dataType": "Text"
+    },
+    {
+      "developerName": "Customer_Email",
+      "dataType": "Email"
+    },
+    {
+      "developerName": "Product_Name",
+      "dataType": "Text"
+    },
+    {
+      "developerName": "Product_Price",
+      "dataType": "Currency"
+    },
+    {
+      "developerName": "Quantity",
+      "dataType": "Number"
+    },
+    {
+      "developerName": "Add_To_Cart",
+      "dataType": "Boolean"
+    },
+    {
+      "developerName": "Event_Date",
+      "dataType": "DateTime"
+    },
+    {
+      "developerName": "Page_URL",
+      "dataType": "Text"
+    }
+  ]
+}
